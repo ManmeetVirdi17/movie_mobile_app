@@ -21,7 +21,7 @@ export default function LoginScreen({ navigation, onLoginSuccess }) {
       const res = await axios.post(`${API_BASE_URL}/auth/login`, { email, password })
       onLoginSuccess()
     } catch (err) {
-      Alert.alert('Login Failed', err.response?.data?.message || 'Invalid credentials')
+      Alert.alert('Login Failed', 'Incorrect email or password. Please try again.')
     } finally {
       setLoading(false)
     }
